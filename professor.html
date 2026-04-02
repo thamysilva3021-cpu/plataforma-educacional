@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Plataforma Educacional – Professor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f3f4f6;
+    }
+
+    .container {
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      padding: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background-color: #2563eb;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button.secondary {
+      background-color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- DASHBOARD PROFESSOR -->
+<section id="dashboard" class="container">
+  <h1>Área do Professor</h1>
+
+  <div class="grid">
+
+    <div class="card">
+      <h2>📘 Materiais</h2>
+      <p>Adicionar e atualizar conteúdos das disciplinas.</p>
+      <button onclick="mostrarTela('materiais')">Gerenciar Materiais</button>
+    </div>
+
+    <div class="card">
+      <h2>📝 Atividades</h2>
+      <p>Criar atividades e definir prazos.</p>
+      <button onclick="mostrarTela('atividades')">Gerenciar Atividades</button>
+    </div>
+
+    <div class="card">
+      <h2>📅 Agenda</h2>
+      <p>Organizar prazos e compromissos acadêmicos.</p>
+      <button onclick="mostrarTela('agenda')">Ver Agenda</button>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Acesso exclusivo para professores.
+  </div>
+</section>
+
+<!-- MATERIAIS -->
+<section id="materiais" class="container hidden">
+  <button class="secondary" onclick="mostrarTela('dashboard')">⬅ Voltar</button>
+
+  <h1>Gerenciar Materiais</h1>
+
+  <div class="card">
+    <label>Disciplina:</label>
+    <input type="text" placeholder="Ex: Programação">
+
+    <label>Descrição do material:</label>
+    <textarea placeholder="Descrição do conteúdo"></textarea>
+
+    <button>Adicionar Material</button>
+  </div>
+</section>
+
+<!-- ATIVIDADES -->
+<section id="atividades" class="container hidden">
+  <button class="secondary" onclick="mostrarTela('dashboard')">⬅ Voltar</button>
+
+  <h1>Gerenciar Atividades</h1>
+
+  <div class="card">
+    <label>Disciplina:</label>
+    <input type="text" placeholder="Ex: Matemática">
+
+    <label>Descrição da atividade:</label>
+    <textarea placeholder="Detalhes da atividade"></textarea>
+
+    <label>Prazo de entrega:</label>
+    <input type="date">
+
+    <button>Criar Atividade</button>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda" class="container hidden">
+  <button class="secondary" onclick="mostrarTela('dashboard')">⬅ Voltar</button>
+
+  <h1>Agenda Acadêmica</h1>
+
+  <div class="card">
+    <ul>
+      <li>10/04 – Prazo atividade de Matemática</li>
+      <li>12/04 – Entrega projeto de Programação</li>
+      <li>15/04 – Revisão de conteúdos</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  function mostrarTela(id) {
+    const telas = document.querySelectorAll("section");
+    telas.forEach(tela => tela.classList.add("hidden"));
+
+    document.getElementById(id).classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>

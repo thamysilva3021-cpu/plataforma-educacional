@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Plataforma Educacional Digital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f3f4f6;
+    }
+
+    .container {
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      padding: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background-color: #2563eb;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button.secondary {
+      background-color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="container">
+    <h1>Plataforma Educacional Digital</h1>
+
+    <div class="grid">
+
+      <div class="card">
+        <h2>📘 Materiais de Aula</h2>
+        <p>Conteúdos atualizados por disciplina.</p>
+        <button onclick="mostrarTela('materiais')">Acessar Materiais</button>
+      </div>
+
+      <div class="card">
+        <h2>📄 Atividades</h2>
+        <p>Tarefas com prazos definidos.</p>
+        <button onclick="mostrarTela('atividades')">Ver Atividades</button>
+      </div>
+
+      <div class="card">
+        <h2>📅 Agenda</h2>
+        <p>Prazos, aulas e avisos importantes.</p>
+        <button onclick="mostrarTela('agenda')">Abrir Agenda</button>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Protótipo inspirado no Microsoft Teams.
+    </div>
+  </section>
+
+  <!-- MATERIAIS -->
+  <section id="materiais" class="container hidden">
+    <button class="secondary" onclick="mostrarTela('dashboard')">⬅ Voltar</button>
+
+    <h1>Materiais de Aula</h1>
+    <div class="card">
+      <ul>
+        <li>Matemática – Apostila PDF</li>
+        <li>Programação – Slides HTML</li>
+        <li>Redes – Vídeo Aula</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ATIVIDADES -->
+  <section id="atividades" class="container hidden">
+    <button class="secondary" onclick="mostrarTela('dashboard')">⬅ Voltar</button>
+
+    <h1>Atividades</h1>
+    <div class="card">
+      <ul>
+        <li>Matemática – Entrega: 10/04</li>
+        <li>Programação – Entrega: 12/04</li>
+        <li>Banco de Dados – Entrega: 15/04</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section id="agenda" class="container hidden">
+    <button class="secondary" onclick="mostrarTela('dashboard')">⬅ Voltar</button>
+
+    <h1>Agenda</h1>
+    <div class="card">
+      <ul>
+        <li>08/04 – Aula de Programação</li>
+        <li>10/04 – Entrega de Matemática</li>
+        <li>12/04 – Prova Técnica</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SCRIPT -->
+  <script>
+    function mostrarTela(id) {
+      const telas = document.querySelectorAll("section");
+      telas.forEach(tela => tela.classList.add("hidden"));
+
+      document.getElementById(id).classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
